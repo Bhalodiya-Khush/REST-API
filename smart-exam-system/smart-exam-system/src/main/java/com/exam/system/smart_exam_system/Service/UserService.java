@@ -17,9 +17,13 @@ public class UserService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    @org.springframework.beans.factory.annotation.Value("${exam.allow-teacher-registration:true}")
+    private boolean allowTeacherRegistration;
+
     // Register User (Student / Teacher)
     public User registerUser(User user) {
 
+        user.setId(null);
         Optional<User> existingUser = userRepository.findByEmail(user.getEmail());
 
         if (existingUser.isPresent()) {
@@ -27,7 +31,7 @@ public class UserService {
         }
         user.setPassword(passwordEncoder.encode(user.getPassword()));
 
-        if (user.getRole() == null) {
+        if (!allowTeacherRegistration || user.getRole() == null) {
             user.setRole(Role.ROLE_STUDENT);
         }
 

@@ -42,7 +42,7 @@ public class SecurityConfig {
         http.authorizeHttpRequests(config -> config
 
                 // Public APIs
-                .requestMatchers("/api/users/register").permitAll()
+                .requestMatchers("/health", "/api/users/register").permitAll()
 
                 .requestMatchers("/api/questions/exam/**").hasAnyRole("TEACHER", "STUDENT")
                 .requestMatchers("/api/options/question/**").hasAnyRole("TEACHER", "STUDENT")
