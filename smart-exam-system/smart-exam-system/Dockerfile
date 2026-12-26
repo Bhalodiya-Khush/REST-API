@@ -1,8 +1,8 @@
 FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /app
-COPY pom.xml .
+COPY pom.xml render-maven.xml ./
 COPY src/main src/main
-RUN mvn -B -ntp -DskipTests package
+RUN mvn -s render-maven.xml -B -ntp -DskipTests package
 
 FROM eclipse-temurin:17-jre
 WORKDIR /app
