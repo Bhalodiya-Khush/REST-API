@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: smart-exam-api
+    runtime: docker
+    plan: free
+    rootDir: smart-exam-system/smart-exam-system
+    healthCheckPath: /health
+    autoDeployTrigger: off
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
