@@ -3,3 +3,5 @@
 !src/
 src/test/
 src/main/resources/application.properties
+
+!render-maven.xml
